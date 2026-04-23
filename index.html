@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <!-- Example of linking an external JS file -->
+    <script src="script.js" defer></script>
+
+    <title>Frontend Mentor | Shortly URL shortening API Challenge</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 0.6875rem;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+      .hero-title {
+        font-size: 62px;
+      }
+      .h2 {
+        font-size: 40px;
+        font-weight: 600;
+      }
+      :root {
+        --accent: hsl(180, 66%, 49%);
+        --radius: 8px;
+        --bg: #fff;
+        --text: #333;
+        --muted: #aaa;
+        --border: #ddd;
+        --success: hsl(180, 66%, 49%);
+      }
+      .button {
+        font-size: 16px;
+        color: white;
+        font-weight: 500;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 24px;
+        background-color: hsl(180, 66%, 49%);
+      }
+      .unfilledbutton {
+        font-size: 16px;
+        background-color: white;
+        font-weight: 500;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 24px;
+      }
+      .hero-section {
+        margin-bottom: 120px;
+      }
+      .bg-search-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-image: url(images/bg-shorten-desktop.svg);
+        background-size: cover;
+        background-position: center;
+        background-color: hsl(257, 27%, 26%);
+        background-clip: border-box;
+        background-repeat: no-repeat;
+        align-items: center;
+        padding: 32px;
+        width: 100%;
+        height: 150px;
+        margin-top: 100px;
+        border-radius: 12px;
+
+        position: absolute;
+        top: 520px;
+        right: 50px;
+        left: 50px;
+      }
+      .input-field-container {
+        display: flex;
+        align-items: center;
+
+        width: 740px;
+        height: 55px;
+        justify-content: center;
+        background-color: white;
+        padding: 24px;
+        border-radius: 12px;
+      }
+
+      .input-field {
+        width: 100%;
+        border: none;
+        outline: none;
+      }
+      .input-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        background-color: hsl(180, 66%, 49%);
+        height: 55px;
+        padding: 24px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 12px;
+        border: none;
+      }
+      .advanced-statistics-section {
+        background-color: hsl(0, 0%, 90%);
+        min-height: 100vh;
+        width: 100vw;
+        padding-top: 200px;
+      }
+      .card-container {
+        background-color: white;
+        border: 1px;
+        border-radius: 12px;
+        padding: 24px;
+        width: fit-content;
+      }
+      .card-container img {
+        padding: 4px;
+        width: 48px;
+        height: 48px;
+        background-color: hsl(257, 27%, 26%);
+        border-radius: 50%;
+      }
+      .boost-link-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-image: url(images/bg-shorten-desktop.svg);
+        background-size: cover;
+        background-position: center;
+        background-color: hsl(257, 27%, 26%);
+        background-clip: border-box;
+        background-repeat: no-repeat;
+        align-items: center;
+        padding: 32px;
+        width: 100%;
+        height: 300px;
+
+        border-radius: 12px;
+      }
+      .footer {
+        height: 400px;
+        background-color: hsl(260, 8%, 14%);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+      }
+
+      .shorten-btn {
+        background: var(--accent);
+        color: #0a0a0a;
+        border: none;
+        border-radius: var(--radius);
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 0.85rem 1.5rem;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background 0.2s,
+          transform 0.1s,
+          opacity 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .shorten-btn:hover {
+        background: #d9ff3d;
+      }
+      .shorten-btn:active {
+        transform: scale(0.97);
+      }
+      .shorten-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .result-area {
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        transition:
+          max-height 0.4s ease,
+          opacity 0.3s ease;
+      }
+
+      .result-area.visible {
+        max-height: 200px;
+        opacity: 1;
+      }
+
+      .result-box {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: var(--bg);
+        border: 1px solid var(--accent);
+        border-radius: var(--radius);
+        padding: 0.85rem 1rem;
+      }
+
+      .result-label {
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--accent);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .short-url {
+        flex: 1;
+        font-family: "DM Mono", monospace;
+        font-size: 0.9rem;
+        color: var(--text);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .short-url a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .short-url a:hover {
+        text-decoration: underline;
+      }
+
+      .copy-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--muted);
+        font-family: "DM Mono", monospace;
+        font-size: 0.75rem;
+        padding: 0.4rem 0.75rem;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          border-color 0.2s,
+          color 0.2s,
+          background 0.2s;
+      }
+
+      .copy-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .copy-btn.copied {
+        border-color: var(--success);
+        color: var(--success);
+        background: rgba(200, 241, 53, 0.08);
+      }
+    </style>
+  </head>
+  <body class="position-relative">
+    <!-- HEADER  -->
+    <header
+      class="container d-flex bg-white justify-content-between align-items-center py-4"
+    >
+      <div class="d-flex gap-6">
+        <div><img src="images/logo.svg" alt="Logo" /></div>
+        <div>
+          <ul class="d-flex gap-4 list-unstyled px-5">
+            <li>Features</li>
+            <li>Pricing</li>
+            <li>Resources</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <button class="unfilledbutton">Login</button>
+        <button class="button">Signup</button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION  -->
+
+    <section
+      class="container hero-section vh-80 d-flex bg-white align-items-center justify-content-between"
+    >
+      <div>
+        <h1 class="hero-title fw-bold">More than just shorter links</h1>
+        <p class="text-muted lead">
+          Build your brand’s recognition and get detailed <br />
+          insights on how your links are performing.
+        </p>
+        <button class="button mt-3">Get Started</button>
+      </div>
+      <div>
+        <img
+          src="images/illustration-working.svg"
+          alt="illustration-working"
+          class=""
+        />
+      </div>
+    </section>
+
+    <!-- SHORTEN LINK FIELD  -->
+
+    <section class="container d-flex gap-2 bg-search-container">
+      <div class="input-field-container">
+        <input
+          id="urlInput"
+          class="input-field"
+          type="text"
+          placeholder="Shorten a link here..."
+        />,
+        <p
+          id="errorMsg"
+          style="
+            color: hsl(0, 87%, 67%);
+            font-size: 0.8rem;
+            display: none;
+            margin: 4px 0 0;
+          "
+        ></p>
+      </div>
+      <button id="shortenBtn" class="input-button">Shorten It!</button>
+    </section>
+    <!-- RESULT  -->
+    <div class="result-area" id="resultArea">
+      <div class="divider">result</div>
+      <div class="result-box">
+        <span class="result-label">Link</span>
+        <span class="short-url" id="shortUrl"></span>
+        <button class="copy-btn" id="copyBtn">Copy</button>
+      </div>
+    </div>
+    <div id="historyList" class="container mt-3"></div>
+
+    <!-- ADVANCED STATISTICS  -->
+
+    <section class="advanced-statistics-section">
+      <div class="container">
+        <div class="d-flex flex-column align-items-center mb-5">
+          <h2 class="h2">Advanced Statistics</h2>
+          <p class="text-center">
+            Track how your links are performing across the web with <br />
+            our advanced statistics dashboard.
+          </p>
+        </div>
+        <div class="d-flex gap-3">
+          <!-- 1st CARD  -->
+          <div class="card-container">
+            <img
+              src="images/icon-brand-recognition.svg"
+              alt="Brand Recognition"
+            />
+            <h3 class="mt-3 mb-3">Brand Recognition</h3>
+            <p>
+              Boost your brand recognition with each click. Generic links don’t
+              mean a thing. Branded links help instil confidence in your
+              content.
+            </p>
+          </div>
+
+          <!-- 2ND CARD  -->
+          <div class="card-container">
+            <img
+              src="images/icon-detailed-records.svg"
+              alt="Detailed Records"
+            />
+            <h3 class="mt-3 mb-3">Detailed Records</h3>
+            <p>
+              Gain insights into who is clicking your links. Knowing when and
+              where people engage with your content helps inform better
+              decisions.
+            </p>
+          </div>
+
+          <!-- 3RD CARD  -->
+
+          <div class="card-container">
+            <img
+              src="images/icon-fully-customizable.svg"
+              alt="Fully Customizable"
+            />
+            <h3 class="mt-3 mb-3">Fully Customizable</h3>
+            <p>
+              Improve brand awareness and content discoverability through
+              customizable links, supercharging audience engagement.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOST YOUR LINKS  -->
+
+    <section class="boost-link-container">
+      <div class="d-flex flex-column align-items-center">
+        <h1 class="h1 text-white">Boost your links today</h1>
+        <button class="button mt-4">Get Started</button>
+      </div>
+    </section>
+
+    <!-- FOOTER  -->
+
+    <footer class="footer">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div>
+          <h4>Features</h4>
+          <ul class="list-unstyled">
+            <li>Link Shortening</li>
+            <li>Branded Links</li>
+            <li>Analytics</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul class="list-unstyled">
+            <li>Blog</li>
+            <li>Developers</li>
+            <li>Support</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul class="list-unstyled">
+            <li>About</li>
+            <li>Our Team</li>
+            <li>Careers</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+        <div class="d-flex gap-3">
+          <img src="images/icon-facebook.svg" alt="Facebook" />
+          <img src="images/icon-instagram.svg" alt="Instagram" />
+          <img src="images/icon-pinterest.svg" alt="Pininterest" />
+          <img src="images/icon-twitter.svg" alt="Twitter" />
+        </div>
+      </div>
+    </footer>
+
+    <section class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">Ibrahim Ayinde</a>.
+    </section>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
