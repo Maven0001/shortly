@@ -3,8 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
-
     <link
       rel="icon"
       type="image/png"
@@ -17,377 +15,610 @@
       integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
       crossorigin="anonymous"
     />
-    <!-- Example of linking an external JS file -->
     <script src="script.js" defer></script>
-
     <title>Frontend Mentor | Shortly URL shortening API Challenge</title>
 
-    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
     <style>
-      .attribution {
-        font-size: 0.6875rem;
-        text-align: center;
-      }
-      .attribution a {
-        color: hsl(228, 45%, 44%);
-      }
-      .hero-title {
-        font-size: 62px;
-      }
-      .h2 {
-        font-size: 40px;
-        font-weight: 600;
-      }
+      /* ── Design Tokens ───────────────────────────────── */
       :root {
         --accent: hsl(180, 66%, 49%);
-        --radius: 8px;
-        --bg: #fff;
-        --text: #333;
-        --muted: #aaa;
-        --border: #ddd;
-        --success: hsl(180, 66%, 49%);
+        --accent-h: hsl(180, 66%, 40%);
+        --dark-v: hsl(257, 27%, 26%);
+        --dark-bg: hsl(260, 8%, 14%);
+        --gray-bg: hsl(0, 0%, 90%);
+        --error: hsl(0, 87%, 67%);
+        --radius: 10px;
+        --radius-pill: 50px;
       }
-      .button {
-        font-size: 16px;
+
+      /* ── Reset / Base ────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      img {
+        max-width: 100%;
+      }
+
+      /* ── Buttons ─────────────────────────────────────── */
+      .btn-primary-custom {
+        background-color: var(--accent);
         color: white;
-        font-weight: 500;
         border: none;
-        border-radius: 50px;
-        padding: 12px 24px;
-        background-color: hsl(180, 66%, 49%);
-      }
-      .unfilledbutton {
-        font-size: 16px;
-        background-color: white;
-        font-weight: 500;
-        border: none;
-        border-radius: 50px;
-        padding: 12px 24px;
-      }
-      .hero-section {
-        margin-bottom: 120px;
-      }
-      .bg-search-container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background-image: url(images/bg-shorten-desktop.svg);
-        background-size: cover;
-        background-position: center;
-        background-color: hsl(257, 27%, 26%);
-        background-clip: border-box;
-        background-repeat: no-repeat;
-        align-items: center;
-        padding: 32px;
-        width: 100%;
-        height: 150px;
-        margin-top: 100px;
-        border-radius: 12px;
-
-        position: absolute;
-        top: 520px;
-        right: 50px;
-        left: 50px;
-      }
-      .input-field-container {
-        display: flex;
-        align-items: center;
-
-        width: 740px;
-        height: 55px;
-        justify-content: center;
-        background-color: white;
-        padding: 24px;
-        border-radius: 12px;
-      }
-
-      .input-field {
-        width: 100%;
-        border: none;
-        outline: none;
-      }
-      .input-button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        background-color: hsl(180, 66%, 49%);
-        height: 55px;
-        padding: 24px;
-        font-size: 16px;
+        border-radius: var(--radius-pill);
+        padding: 12px 28px;
+        font-size: 1rem;
         font-weight: 600;
-        border-radius: 12px;
+        cursor: pointer;
+        transition: background 0.2s;
+        white-space: nowrap;
+      }
+      .btn-primary-custom:hover {
+        background-color: var(--accent-h);
+      }
+
+      .btn-outline-custom {
+        background-color: transparent;
+        color: #333;
         border: none;
+        border-radius: var(--radius-pill);
+        padding: 12px 28px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.2s;
       }
-      .advanced-statistics-section {
-        background-color: hsl(0, 0%, 90%);
-        min-height: 100vh;
-        width: 100vw;
-        padding-top: 200px;
+      .btn-outline-custom:hover {
+        color: var(--accent);
       }
-      .card-container {
-        background-color: white;
-        border: 1px;
-        border-radius: 12px;
-        padding: 24px;
-        width: fit-content;
+
+      /* ── Header ──────────────────────────────────────── */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: white;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.07);
       }
-      .card-container img {
+      header nav ul li {
+        cursor: pointer;
+        color: hsl(0, 0%, 45%);
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      header nav ul li:hover {
+        color: #333;
+      }
+
+      /* Mobile nav toggle */
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        flex-direction: column;
+        gap: 5px;
         padding: 4px;
-        width: 48px;
-        height: 48px;
-        background-color: hsl(257, 27%, 26%);
-        border-radius: 50%;
       }
-      .boost-link-container {
+      .nav-toggle span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #333;
+        border-radius: 2px;
+        transition: transform 0.3s;
+      }
+      .mobile-nav {
+        display: none;
+        background: var(--dark-v);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin: 0 16px 16px;
+        text-align: center;
+      }
+      .mobile-nav.open {
+        display: block;
+      }
+      .mobile-nav ul li {
+        color: white;
+        font-weight: 500;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+      }
+      .mobile-nav ul li:last-child {
+        border-bottom: none;
+      }
+      .mobile-nav hr {
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      .mobile-nav .btn-primary-custom {
+        width: 100%;
+      }
+
+      /* ── Hero ────────────────────────────────────────── */
+      .hero-section {
+        padding: 60px 0 180px; /* bottom space for shorten bar */
+        overflow: hidden;
+      }
+      .hero-title {
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .hero-img {
+        /* Bleed slightly off right edge on desktop */
+        margin-right: -60px;
+      }
+
+      /* ── Shorten Bar ─────────────────────────────────── */
+      .shorten-wrapper {
+        background-color: var(--gray-bg);
+        padding-top: 56px; /* half the bar height */
+      }
+      .shorten-bar {
         display: flex;
-        justify-content: center;
-        align-items: center;
+        gap: 16px;
         background-image: url(images/bg-shorten-desktop.svg);
         background-size: cover;
         background-position: center;
-        background-color: hsl(257, 27%, 26%);
-        background-clip: border-box;
-        background-repeat: no-repeat;
-        align-items: center;
-        padding: 32px;
-        width: 100%;
-        height: 300px;
-
+        background-color: var(--dark-v);
         border-radius: 12px;
+        padding: 28px 32px;
+        margin-top: -56px; /* pulls bar up over hero bottom */
+        align-items: flex-start;
       }
-      .footer {
-        height: 400px;
-        background-color: hsl(260, 8%, 14%);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        color: white;
-      }
-
-      .shorten-btn {
-        background: var(--accent);
-        color: #0a0a0a;
-        border: none;
-        border-radius: var(--radius);
-        font-family: "Syne", sans-serif;
-        font-weight: 700;
-        font-size: 0.9rem;
-        padding: 0.85rem 1.5rem;
-        cursor: pointer;
-        white-space: nowrap;
-        transition:
-          background 0.2s,
-          transform 0.1s,
-          opacity 0.2s;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .shorten-btn:hover {
-        background: #d9ff3d;
-      }
-      .shorten-btn:active {
-        transform: scale(0.97);
-      }
-      .shorten-btn:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-        transform: none;
-      }
-
-      .result-area {
-        overflow: hidden;
-        max-height: 0;
-        opacity: 0;
-        transition:
-          max-height 0.4s ease,
-          opacity 0.3s ease;
-      }
-
-      .result-area.visible {
-        max-height: 200px;
-        opacity: 1;
-      }
-
-      .result-box {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        background: var(--bg);
-        border: 1px solid var(--accent);
-        border-radius: var(--radius);
-        padding: 0.85rem 1rem;
-      }
-
-      .result-label {
-        font-family: "DM Mono", monospace;
-        font-size: 0.7rem;
-        color: var(--accent);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        white-space: nowrap;
-      }
-
-      .short-url {
+      .shorten-input-wrap {
         flex: 1;
-        font-family: "DM Mono", monospace;
-        font-size: 0.9rem;
-        color: var(--text);
+      }
+      .shorten-input-wrap input {
+        width: 100%;
+        height: 54px;
+        border-radius: var(--radius);
+        border: 3px solid transparent;
+        padding: 0 20px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .shorten-input-wrap input.error {
+        border-color: var(--error);
+        color: var(--error);
+      }
+      .shorten-input-wrap input.error::placeholder {
+        color: hsl(0, 87%, 80%);
+      }
+      .error-msg {
+        color: var(--error);
+        font-size: 0.78rem;
+        font-style: italic;
+        margin-top: 6px;
+        display: none;
+      }
+      .error-msg.visible {
+        display: block;
+      }
+      .shorten-bar .btn-primary-custom {
+        height: 54px;
+        border-radius: var(--radius);
+        padding: 0 28px;
+        font-size: 1rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .shorten-bar .btn-primary-custom:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      /* ── Result / History ────────────────────────────── */
+      .results-wrapper {
+        background-color: var(--gray-bg);
+      }
+
+      .result-card {
+        background: white;
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .result-original {
+        flex: 1;
+        min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        color: #333;
+        font-size: 0.95rem;
       }
-
-      .short-url a {
+      .result-divider {
+        display: none; /* hidden on desktop */
+        width: 100%;
+        height: 1px;
+        background: var(--gray-bg);
+      }
+      .result-short {
         color: var(--accent);
+        font-size: 0.95rem;
         text-decoration: none;
+        white-space: nowrap;
       }
-      .short-url a:hover {
+      .result-short:hover {
         text-decoration: underline;
       }
-
       .copy-btn {
-        background: transparent;
-        border: 1px solid var(--border);
+        border: none;
         border-radius: var(--radius);
-        color: var(--muted);
-        font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        padding: 0.4rem 0.75rem;
+        background: var(--accent);
+        color: white;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 8px 20px;
         cursor: pointer;
+        transition: background 0.2s;
         white-space: nowrap;
-        transition:
-          border-color 0.2s,
-          color 0.2s,
-          background 0.2s;
+      }
+      .copy-btn:hover {
+        background: var(--accent-h);
+      }
+      .copy-btn.copied {
+        background: var(--dark-v);
       }
 
-      .copy-btn:hover {
-        border-color: var(--accent);
+      /* ── Stats Section ───────────────────────────────── */
+      .stats-section {
+        background-color: var(--gray-bg);
+        padding: 80px 0 100px;
+      }
+      .stats-section h2 {
+        font-size: clamp(1.6rem, 3vw, 2.4rem);
+        font-weight: 700;
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        position: relative;
+        align-items: start;
+      }
+      /* connecting line between cards */
+      .cards-grid::before {
+        content: "";
+        position: absolute;
+        top: 68px;
+        left: calc(33.33% - 16px);
+        right: calc(33.33% - 16px);
+        height: 8px;
+        background: var(--accent);
+        z-index: 0;
+      }
+      .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 32px 28px;
+        position: relative;
+        z-index: 1;
+        margin: 0 16px;
+      }
+      .stat-card:nth-child(2) {
+        margin-top: 40px;
+      }
+      .stat-card:nth-child(3) {
+        margin-top: 80px;
+      }
+      .stat-card .icon-wrap {
+        width: 56px;
+        height: 56px;
+        background: var(--dark-v);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+      }
+      .stat-card .icon-wrap img {
+        width: 28px;
+        height: 28px;
+      }
+      .stat-card h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .stat-card p {
+        color: hsl(0, 0%, 45%);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      /* ── Boost Banner ────────────────────────────────── */
+      .boost-banner {
+        background-image: url(images/bg-shorten-desktop.svg);
+        background-size: cover;
+        background-position: center;
+        background-color: var(--dark-v);
+        text-align: center;
+        padding: 60px 20px;
+      }
+      .boost-banner h2 {
+        color: white;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      /* ── Footer ──────────────────────────────────────── */
+      footer {
+        background-color: var(--dark-bg);
+        padding: 60px 0 40px;
+        color: white;
+      }
+      .footer-logo {
+        margin-bottom: 32px;
+      }
+      .footer-col h4 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .footer-col ul li {
+        color: hsl(0, 0%, 55%);
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: color 0.2s;
+        list-style: none;
+      }
+      .footer-col ul li:hover {
+        color: var(--accent);
+      }
+      .footer-socials img {
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+      }
+      .footer-socials img:hover {
+        opacity: 1;
+      }
+
+      .attribution {
+        font-size: 0.7rem;
+        text-align: center;
+        background: var(--dark-bg);
+        color: hsl(0, 0%, 50%);
+        padding-bottom: 16px;
+      }
+      .attribution a {
         color: var(--accent);
       }
 
-      .copy-btn.copied {
-        border-color: var(--success);
-        color: var(--success);
-        background: rgba(200, 241, 53, 0.08);
+      /* ── Responsive ──────────────────────────────────── */
+      @media (max-width: 991px) {
+        /* header */
+        header nav,
+        header .header-auth {
+          display: none;
+        }
+        .nav-toggle {
+          display: flex;
+        }
+
+        /* hero — stack vertically, image first on mobile */
+        .hero-section {
+          padding: 40px 0 160px;
+          text-align: center;
+        }
+        .hero-section .row {
+          flex-direction: column-reverse;
+        }
+        .hero-img {
+          margin-right: 0;
+          margin-bottom: 32px;
+        }
+        .hero-section .btn-primary-custom {
+          margin: 0 auto;
+          display: block;
+          width: fit-content;
+        }
+
+        /* shorten bar — stack vertically */
+        .shorten-bar {
+          flex-direction: column;
+          gap: 12px;
+          background-image: url(images/bg-shorten-mobile.svg);
+        }
+        .shorten-bar .btn-primary-custom {
+          width: 100%;
+          height: 48px;
+          border-radius: var(--radius-pill);
+        }
+
+        /* stats — single column */
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .cards-grid::before {
+          display: none;
+        }
+        .stat-card {
+          margin: 0 0 24px;
+        }
+        .stat-card:nth-child(2),
+        .stat-card:nth-child(3) {
+          margin-top: 0;
+        }
+
+        /* footer — centered column */
+        .footer-grid {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          gap: 32px;
+        }
+        .footer-col ul {
+          padding: 0;
+        }
+        .footer-socials {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        /* result card — stack on small */
+        .result-card {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .result-divider {
+          display: block;
+        }
+        .copy-btn {
+          width: 100%;
+          text-align: center;
+        }
+        .result-original {
+          white-space: normal;
+          word-break: break-all;
+        }
       }
     </style>
   </head>
-  <body class="position-relative">
-    <!-- HEADER  -->
-    <header
-      class="container d-flex bg-white justify-content-between align-items-center py-4"
-    >
-      <div class="d-flex gap-6">
-        <div><img src="images/logo.svg" alt="Logo" /></div>
-        <div>
-          <ul class="d-flex gap-4 list-unstyled px-5">
-            <li>Features</li>
-            <li>Pricing</li>
-            <li>Resources</li>
-          </ul>
+
+  <body>
+    <!-- ── HEADER ─────────────────────────────────────── -->
+    <header>
+      <div
+        class="container d-flex align-items-center justify-content-between py-3"
+      >
+        <div class="d-flex align-items-center gap-4">
+          <img src="images/logo.svg" alt="Shortly" />
+          <nav>
+            <ul class="d-flex gap-4 list-unstyled mb-0">
+              <li>Features</li>
+              <li>Pricing</li>
+              <li>Resources</li>
+            </ul>
+          </nav>
         </div>
+
+        <div class="header-auth d-flex align-items-center gap-2">
+          <button class="btn-outline-custom">Login</button>
+          <button class="btn-primary-custom">Sign Up</button>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
 
-      <div>
-        <button class="unfilledbutton">Login</button>
-        <button class="button">Signup</button>
-      </div>
+      <!-- Mobile dropdown nav -->
+      <nav class="mobile-nav" id="mobileNav">
+        <ul class="list-unstyled mb-0">
+          <li>Features</li>
+          <li>Pricing</li>
+          <li>Resources</li>
+        </ul>
+        <hr />
+        <button
+          class="btn-outline-custom"
+          style="color: white; margin-bottom: 8px; width: 100%"
+        >
+          Login
+        </button>
+        <button class="btn-primary-custom">Sign Up</button>
+      </nav>
     </header>
 
-    <!-- HERO SECTION  -->
-
-    <section
-      class="container hero-section vh-80 d-flex bg-white align-items-center justify-content-between"
-    >
-      <div>
-        <h1 class="hero-title fw-bold">More than just shorter links</h1>
-        <p class="text-muted lead">
-          Build your brand’s recognition and get detailed <br />
-          insights on how your links are performing.
-        </p>
-        <button class="button mt-3">Get Started</button>
-      </div>
-      <div>
-        <img
-          src="images/illustration-working.svg"
-          alt="illustration-working"
-          class=""
-        />
+    <!-- ── HERO ───────────────────────────────────────── -->
+    <section class="hero-section bg-white">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 order-lg-1 order-2">
+            <h1 class="hero-title mb-4">More than just shorter links</h1>
+            <p class="text-muted lead mb-4">
+              Build your brand's recognition and get detailed insights on how
+              your links are performing.
+            </p>
+            <button class="btn-primary-custom">Get Started</button>
+          </div>
+          <div class="col-lg-6 order-lg-2 order-1">
+            <img
+              src="images/illustration-working.svg"
+              alt="Illustration"
+              class="hero-img w-100"
+            />
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SHORTEN LINK FIELD  -->
-
-    <section class="container d-flex gap-2 bg-search-container">
-      <div class="input-field-container">
-        <input
-          id="urlInput"
-          class="input-field"
-          type="text"
-          placeholder="Shorten a link here..."
-        />,
-        <p
-          id="errorMsg"
-          style="
-            color: hsl(0, 87%, 67%);
-            font-size: 0.8rem;
-            display: none;
-            margin: 4px 0 0;
-          "
-        >
-          <span>⚠</span> <span id="errorText"></span>
-        </p>
+    <!-- ── SHORTEN BAR + RESULTS ──────────────────────── -->
+    <div class="shorten-wrapper">
+      <div class="container">
+        <div class="shorten-bar">
+          <div class="shorten-input-wrap">
+            <input
+              id="urlInput"
+              type="text"
+              placeholder="Shorten a link here..."
+              autocomplete="off"
+            />
+            <p class="error-msg" id="errorMsg">Please add a link here.</p>
+          </div>
+          <button id="shortenBtn" class="btn-primary-custom">
+            Shorten It!
+          </button>
+        </div>
       </div>
-      <button id="shortenBtn" class="input-button">Shorten It!</button>
-    </section>
-    <!-- RESULT  -->
-    <div class="result-area" id="resultArea">
-      <div class="divider">result</div>
-      <div class="result-box">
-        <span class="result-label">Link</span>
-        <span class="short-url" id="shortUrl"></span>
-        <button class="copy-btn" id="copyBtn">Copy</button>
+
+      <!-- History / results list -->
+      <div class="results-wrapper py-3">
+        <div class="container" id="historyList"></div>
       </div>
     </div>
-    <div id="historyList" class="container mt-3"></div>
 
-    <!-- ADVANCED STATISTICS  -->
-
-    <section class="advanced-statistics-section">
+    <!-- ── STATS ──────────────────────────────────────── -->
+    <section class="stats-section">
       <div class="container">
-        <div class="d-flex flex-column align-items-center mb-5">
-          <h2 class="h2">Advanced Statistics</h2>
-          <p class="text-center">
-            Track how your links are performing across the web with <br />
-            our advanced statistics dashboard.
+        <div class="text-center mb-5">
+          <h2>Advanced Statistics</h2>
+          <p class="text-muted mx-auto" style="max-width: 480px">
+            Track how your links are performing across the web with our advanced
+            statistics dashboard.
           </p>
         </div>
-        <div class="d-flex gap-3">
-          <!-- 1st CARD  -->
-          <div class="card-container">
-            <img
-              src="images/icon-brand-recognition.svg"
-              alt="Brand Recognition"
-            />
-            <h3 class="mt-3 mb-3">Brand Recognition</h3>
+
+        <div class="cards-grid">
+          <div class="stat-card">
+            <div class="icon-wrap">
+              <img src="images/icon-brand-recognition.svg" alt="" />
+            </div>
+            <h3>Brand Recognition</h3>
             <p>
-              Boost your brand recognition with each click. Generic links don’t
+              Boost your brand recognition with each click. Generic links don't
               mean a thing. Branded links help instil confidence in your
               content.
             </p>
           </div>
 
-          <!-- 2ND CARD  -->
-          <div class="card-container">
-            <img
-              src="images/icon-detailed-records.svg"
-              alt="Detailed Records"
-            />
-            <h3 class="mt-3 mb-3">Detailed Records</h3>
+          <div class="stat-card">
+            <div class="icon-wrap">
+              <img src="images/icon-detailed-records.svg" alt="" />
+            </div>
+            <h3>Detailed Records</h3>
             <p>
               Gain insights into who is clicking your links. Knowing when and
               where people engage with your content helps inform better
@@ -395,14 +626,11 @@
             </p>
           </div>
 
-          <!-- 3RD CARD  -->
-
-          <div class="card-container">
-            <img
-              src="images/icon-fully-customizable.svg"
-              alt="Fully Customizable"
-            />
-            <h3 class="mt-3 mb-3">Fully Customizable</h3>
+          <div class="stat-card">
+            <div class="icon-wrap">
+              <img src="images/icon-fully-customizable.svg" alt="" />
+            </div>
+            <h3>Fully Customizable</h3>
             <p>
               Improve brand awareness and content discoverability through
               customizable links, supercharging audience engagement.
@@ -412,58 +640,70 @@
       </div>
     </section>
 
-    <!-- BOOST YOUR LINKS  -->
-
-    <section class="boost-link-container">
-      <div class="d-flex flex-column align-items-center">
-        <h1 class="h1 text-white">Boost your links today</h1>
-        <button class="button mt-4">Get Started</button>
-      </div>
+    <!-- ── BOOST BANNER ───────────────────────────────── -->
+    <section class="boost-banner">
+      <h2>Boost your links today</h2>
+      <button class="btn-primary-custom">Get Started</button>
     </section>
 
-    <!-- FOOTER  -->
+    <!-- ── FOOTER ─────────────────────────────────────── -->
+    <footer>
+      <div class="container">
+        <div class="d-flex footer-grid justify-content-between flex-wrap gap-4">
+          <div>
+            <img
+              src="images/logo.svg"
+              alt="Shortly"
+              class="footer-logo"
+              style="filter: brightness(0) invert(1)"
+            />
+          </div>
 
-    <footer class="footer">
-      <div class="container d-flex align-items-center justify-content-between">
-        <div>
-          <h4>Features</h4>
-          <ul class="list-unstyled">
-            <li>Link Shortening</li>
-            <li>Branded Links</li>
-            <li>Analytics</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Resources</h4>
-          <ul class="list-unstyled">
-            <li>Blog</li>
-            <li>Developers</li>
-            <li>Support</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <ul class="list-unstyled">
-            <li>About</li>
-            <li>Our Team</li>
-            <li>Careers</li>
-            <li>Contact</li>
-          </ul>
-        </div>
-        <div class="d-flex gap-3">
-          <img src="images/icon-facebook.svg" alt="Facebook" />
-          <img src="images/icon-instagram.svg" alt="Instagram" />
-          <img src="images/icon-pinterest.svg" alt="Pininterest" />
-          <img src="images/icon-twitter.svg" alt="Twitter" />
+          <div class="footer-col">
+            <h4>Features</h4>
+            <ul class="list-unstyled">
+              <li>Link Shortening</li>
+              <li>Branded Links</li>
+              <li>Analytics</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul class="list-unstyled">
+              <li>Blog</li>
+              <li>Developers</li>
+              <li>Support</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul class="list-unstyled">
+              <li>About</li>
+              <li>Our Team</li>
+              <li>Careers</li>
+              <li>Contact</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-socials d-flex gap-3">
+              <img src="images/icon-facebook.svg" alt="Facebook" />
+              <img src="images/icon-twitter.svg" alt="Twitter" />
+              <img src="images/icon-pinterest.svg" alt="Pinterest" />
+              <img src="images/icon-instagram.svg" alt="Instagram" />
+            </div>
+          </div>
         </div>
       </div>
     </footer>
 
-    <section class="attribution">
+    <p class="attribution">
       Challenge by
       <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
       Coded by <a href="#">Ibrahim Ayinde</a>.
-    </section>
+    </p>
 
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
