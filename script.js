@@ -38,12 +38,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ── API ──────────────────────────────────────────────────────────────────────
   async function shortenUrl(longUrl) {
-    const formData = new FormData();
-    formData.append("url", longUrl);
-
-    const response = await fetch("https://cleanuri.com/api/v1/shorten", {
+    const response = await fetch("/api/shorten", {
       method: "POST",
-      body: formData,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: longUrl }),
     });
 
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
@@ -51,8 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const data = await response.json();
     if (data.errorcode)
       throw new Error(data.description || "Could not shorten this URL.");
-    if (!data.shorturl)
-      throw new Error("Unexpected response from shortening service.");
+    if (!data.shorturl) throw new Error("Unexpected response.");
 
     return data.shorturl;
   }
